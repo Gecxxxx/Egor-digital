@@ -57,8 +57,8 @@ export const routes = [
     description: "Как Egor Digital создал сайт мебельного ателье в Ельце: 168 моделей столов и стульев, 25 альбомов работ, квиз и уведомления о заявках в Telegram и MAX.",
     socialTitle: "«Приоритет» — сайт мебельного ателье с каталогом и квизом",
     socialDescription: "От готовых работ и выбора модели до заявки на индивидуальный проект. Кейс Egor Digital.",
-    socialImage: `${SITE_URL}/assets/cases/prioritet-mebel-og.webp`,
-    socialImageAlt: "Кухня с древесными и графитовыми фасадами — работа ателье «Приоритет»",
+    socialImage: `${SITE_URL}/assets/cases/prioritet-mebel-showcase-og.webp`,
+    socialImageAlt: "Сайт мебельного ателье «Приоритет» на ноутбуке и телефоне",
   },
   {
     path: "/cases/toys-store",
