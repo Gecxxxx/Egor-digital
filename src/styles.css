@@ -293,6 +293,15 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opa
 .case-study-result blockquote { margin: 0; border: 1px solid var(--line); padding: clamp(30px, 4vw, 52px); }
 .case-study-result blockquote p { margin: 0 0 30px; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.75; }
 .case-study-result cite { color: var(--cyan); font-style: normal; font-size: 10px; line-height: 1.5; text-transform: uppercase; }
+.case-study-details-grid, .case-study-gallery { display: grid; gap: 20px; margin: 32px 0 0; }
+.case-study-details-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
+.case-study-details-grid > div { border-top: 1px solid var(--line); padding-top: 16px; }
+.case-study-details-grid dt { color: white; font-weight: 600; }
+.case-study-details-grid dd { margin: 10px 0 0; color: #c4c4c8; line-height: 1.75; }
+.case-study-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.case-study-gallery figure { margin: 0; min-width: 0; }
+.case-study-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #111113; }
+.case-study-gallery figcaption { margin-top: 10px; color: #c4c4c8; font-size: 0.875rem; }
 .case-study-note { border: 1px solid var(--line); padding: clamp(30px, 4vw, 52px); }
 .case-study-note > span { color: var(--cyan); font-size: 10px; text-transform: uppercase; }
 .case-study-note p { margin: 24px 0 30px; color: #c4c4c8; line-height: 1.75; }

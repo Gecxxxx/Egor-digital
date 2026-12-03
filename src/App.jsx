@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { createPortal } from "react-dom";
 import { ArrowUpRight } from "@phosphor-icons/react/ArrowUpRight";
 import { ShoppingCartSimple } from "@phosphor-icons/react/ShoppingCartSimple";
-import { getRoute, normalizePath, routes, SITE_URL } from "./site-config.js";
+import { getRoute, normalizePath, routes, SITE_URL, SOCIAL_IMAGE } from "./site-config.js";
 import { buildLeadMessage, captureAttribution, getCurrentPage, getGoalContext, trackGoal } from "./lead-tracking.js";
 
 const nav = routes.filter(({ path, nav: showInNav }) => path !== "/privacy" && showInNav !== false).map(({ path, label }) => [path, label]);
@@ -73,6 +73,7 @@ const cases = [
   { name: "Дарья Каминскене", categories: ["Сайт", "Личный бренд"], tags: ["маркетолог", "услуги", "заявки"], image: "/assets/cases/daria-kamins.webp", imageWidth: 1672, imageHeight: 941, description: "Премиальная упаковка личного бренда, услуги, кейсы, доверие и понятный путь к заявке.", result: "Готовый сайт под рекламу, SMM и личные продажи", href: "https://daria-kamins.marketing/", casePath: "/cases/daria-kaminskene" },
   { name: "Green Apple Dent", categories: ["Сайт", "CRM", "Автоматизация"], tags: ["стоматология", "админка", "заявки"], image: "/assets/cases/greenappledent.webp", imageWidth: 1672, imageHeight: 941, description: "Сайт стоматологии с услугами, формами записи, админкой заявок и Telegram-уведомлениями.", result: "Готовая система для презентации клиники, заявок и рекламы", href: "https://greenappledent.ru/", casePath: "/cases/green-apple-dent" },
   { name: "Крыша-мечты", categories: ["Сайт", "Автоматизация"], tags: ["кровля", "калькулятор", "заявки"], image: "/assets/cases/roof-dream.webp", imageWidth: 1672, imageHeight: 941, description: "Сайт монтажа кровли под ключ с понятной презентацией услуг, преимуществами и расчётом стоимости.", result: "Готовая посадочная страница под рекламу и заявки", href: "https://xn-----6kcvwelc4aqi3di5bh.xn--p1ai/", casePath: "/cases/krysha-mechty" },
+  { name: "Мебельное ателье «Приоритет»", categories: ["Сайт", "Автоматизация"], tags: ["мебель на заказ", "каталог", "заявки"], image: "/assets/cases/prioritet-mebel.webp", imageWidth: 1600, imageHeight: 900, imageAlt: "Кухня «Дерево и графит» — работа мебельного ателье «Приоритет»", description: "Сайт мебельного ателье в Ельце с 168 моделями столов и стульев, 25 альбомами работ и квизом для обсуждения проекта. Заявки сохраняются в закрытой базе, команда получает уведомления в Telegram и MAX.", result: "Каталог, портфолио и приём заявок на одном сайте", href: "https://prioritetmebel48.ru/", casePath: "/cases/prioritet-mebel" },
   { name: "Wingfoil Center Dahab", categories: ["Сайт"], tags: ["спорт", "SEO", "аналитика"], image: "/assets/cases/wingfoil-center-dahab.webp", imageWidth: 1672, imageHeight: 941, description: "Сайт школы вингфойла: услуги, доверие, путь до заявки, SEO-база и аналитика.", result: "Люди находят сайт и пишут заявки", href: "https://wingfoildahab.com/" },
   { name: "Конструктория — интернет-магазин", categories: ["Демо-проект", "Сайт", "CRM", "Автоматизация"], tags: ["e-commerce", "заказы", "админка"], image: "/assets/cases/toys-store-cover.webp", imageWidth: 1672, imageHeight: 941, description: "Полноценный прототип магазина: каталог, корзина, оформление заказа, аккаунты и управление товарами.", result: "Готовое ядро магазина, которое можно адаптировать под другой бренд и ассортимент", href: "https://store.egordigital.site/", casePath: "/cases/toys-store" },
   { name: "Casa Maris", categories: ["Демо-проект", "Сайт", "CRM", "Автоматизация"], tags: ["отель", "бронь", "админка"], image: "/assets/cases/casa-maris.webp", imageWidth: 1672, imageHeight: 941, description: "Демонстрационный концепт для бутик-отеля: номера, availability, заявки и отдельная админка.", result: "Демо системы для рекламы, заявок и презентации объекта", href: "https://casamaris.egordigital.site/" },
@@ -137,6 +138,40 @@ const caseStudyContent = {
     },
     quote: "Егор разработал для нас полноценный сайт по кровельным работам: продумал структуру, оформил услуги, добавил калькулятор стоимости и формы заявок. Отдельно проработал мобильную версию и помог с запуском сайта на нашем домене.",
     quoteBy: "Команда Крыша-мечты",
+  },
+  "/cases/prioritet-mebel": {
+    eyebrow: "Мебель на заказ · сайт · каталог · автоматизация",
+    lead: "Собрал сайт, на котором можно найти идею для кухни или гардеробной, сравнить столы и стулья и начать разговор с ателье о своём проекте.",
+    client: "«Приоритет» — семейное мебельное ателье в Ельце. Команда помогает подобрать материалы и комплектацию кухни, шкафа или гардеробной, сопровождает заказ от замера до установки и показывает образцы в двух салонах.",
+    challenge: "Одни клиенты ищут кухню по размерам помещения и хотят посмотреть работы ателье. Другие уже выбирают конкретный стол или стул и хотят уточнить исполнение и стоимость. Сайт должен был дать каждому понятный маршрут, а команде — детали для первого разговора.",
+    solution: "Развёл кухни на заказ, корпусную мебель и каталог столов и стульев по отдельным разделам. Собрал альбомы по объектам, добавил адаптивные галереи и кнопки обращения на страницы направлений, работ и моделей. Перенёс каталог с вариантами исполнения: цену и доступность можно уточнить прямо из карточки.",
+    features: [
+      "Каталог с поиском, фильтрами по брендам, вариантами исполнения и избранным",
+      "Альбомы по категориям с подписями к готовым работам, монтажу и изображениям проектов",
+      "Форма обращения и квиз для клиентов с идеей, размерами или готовым планом",
+      "Видеовизитка, фото шоурума, PDF с примерами стоимости и страницы двух салонов",
+    ],
+    facts: [["168", "моделей столов и стульев"], ["25", "альбомов"], ["5", "вопросов в квизе"], ["2", "канала уведомлений"]],
+    journey: [
+      ["Выбирает направление", "Открывает нужный раздел, смотрит альбом готовой работы или находит модель в каталоге."],
+      ["Переходит к обсуждению", "Оставляет контакт через форму либо отвечает на пять вопросов о мебели, городе, готовности проекта, сроках и связи."],
+      ["Ателье получает детали", "Заявка сохраняется в закрытой базе. Подключённые сотрудники получают уведомления в Telegram и MAX и могут начать разговор с того, что клиент уже рассказал на сайте."],
+    ],
+    technology: [
+      ["Astro и React", "Страницы имеют собственный HTML. React отвечает за интерактивные элементы каталога, галерей и форм."],
+      ["SEO и аналитика", "Настроил канонические адреса и карту сайта, сохранил переходы со старых путей и подключил Яндекс Метрику. Фотографии подготовил в нескольких размерах WebP."],
+      ["Обработка заявок", "Закрытая база D1 хранит обращения и очередь уведомлений. Повтор той же отправки не создаёт дубликат. При сбое уведомление остаётся в очереди для повторной попытки."],
+      ["Публикация на VPS", "Подготовил сборку для основного домена, конфигурацию Nginx и обновление сайта с возможностью вернуться к предыдущему релизу."],
+    ],
+    gallery: [
+      ["/assets/cases/prioritet-mebel/kuhnya-s-ostrovom.webp", "Кухня с островом", 960, 1280],
+      ["/assets/cases/prioritet-mebel/garderobnaya.webp", "Гардеробная с мягким светом", 960, 1280],
+      ["/assets/cases/prioritet-mebel/siniy-i-belyy.webp", "Кухня «Глубокий синий и белый»", 960, 640],
+    ],
+    result: "На основном домене работает сайт с каталогом, альбомами и формами обращения. Клиент может выбрать модель или показать, какая мебель ему нужна, а ателье получает контакт и исходные данные для обсуждения проекта.",
+    resultNote: "На сайте можно посмотреть каталог, работы ателье и форму обсуждения проекта.",
+    resultLinkLabel: "Открыть сайт ателье",
+    roleNote: "Собрал каталог, путь до заявки и техническую часть публикации.",
   },
   "/cases/toys-store": {
     eyebrow: "Демо-проект · интернет-магазин · админка",
@@ -321,7 +356,7 @@ function CTA({ children, onClick, href, go, secondary = false, action = "Отк�
 function CaseImage({ item, featured = false }) {
   const base = item.image.replace(/\.webp$/, "");
   const sizes = featured ? "(max-width: 820px) calc(100vw - 44px), (max-width: 1440px) calc(100vw - 144px), 1294px" : "(max-width: 820px) calc(100vw - 44px), (max-width: 1440px) calc((100vw - 170px) / 2), 634px";
-  return <div className="case-image"><picture><source type="image/webp" srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w, ${base}-1440.webp 1440w, ${item.image} ${item.imageWidth}w`} sizes={sizes} /><img src={item.image} alt={`${item.name} — превью проекта`} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" /></picture></div>;
+  return <div className="case-image"><picture><source type="image/webp" srcSet={`${base}-640.webp 640w, ${base}-960.webp 960w, ${base}-1440.webp 1440w, ${item.image} ${item.imageWidth}w`} sizes={sizes} /><img src={item.image} alt={item.imageAlt || `${item.name} — превью проекта`} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" /></picture></div>;
 }
 
 function BenefitTicker() {
@@ -547,7 +582,29 @@ function CaseStudy({ path, go, onLead }) {
   const currentIndex = detailedCases.findIndex((candidate) => candidate.casePath === path);
   const nextCase = detailedCases[(currentIndex + 1) % detailedCases.length];
 
-  return <main className="case-study"><section className="case-study-hero grid-surface"><div className="case-study-heading"><SiteLink className="case-back" href="/cases" go={go}>← Все кейсы</SiteLink><Eyebrow>{detail.eyebrow}</Eyebrow><h1>{item.name}</h1><p>{detail.lead}</p><div className="case-study-actions"><a href={item.href} target="_blank" rel="noreferrer" onClick={() => trackCase(item, "case_detail")}>Открыть проект <ArrowUpRight size={15} weight="bold" aria-hidden="true" /></a><button type="button" onClick={() => onLead({ service: "website", serviceLabel: "Сайт", source: "case_detail" })}>Обсудить похожий сайт</button></div></div><dl className="case-study-facts">{detail.facts.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></section><section className="case-study-preview section"><div className="case-study-browser"><div aria-hidden="true"><i /><i /><i /><span>{item.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span></div><CaseImage item={item} featured /></div></section><section className="section case-study-story"><div><Eyebrow>Контекст</Eyebrow><h2>Кто клиент</h2><p>{detail.client}</p></div><div><Eyebrow>Задача</Eyebrow><h2>Что нужно было решить</h2><p>{detail.challenge}</p></div><div><Eyebrow>Решение</Eyebrow><h2>Что я сделал</h2><p>{detail.solution}</p></div><aside><span>Моя роль</span><strong>Структура · дизайн · разработка · адаптив · запуск</strong><small>Проект вёл лично, специалистов подключал под отдельные задачи.</small></aside></section><section className="section case-study-features"><Eyebrow>Состав проекта</Eyebrow><AccentTitle>Что реализовано</AccentTitle><div>{detail.features.map((feature, index) => <article key={feature}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature}</h3></article>)}</div></section>{detail.evidence && <CaseEvidence evidence={detail.evidence} projectName={item.name} />}<section className="section case-study-result"><div><Eyebrow>Результат</Eyebrow><AccentTitle>Рабочий инструмент</AccentTitle><p>{detail.result}</p><CTA onClick={() => onLead({ service: "website", serviceLabel: "Сайт", source: "case_result" })}>Рассчитать похожий проект</CTA></div>{detail.quote ? <blockquote><p>“{detail.quote}”</p><cite>{detail.quoteBy}</cite></blockquote> : <aside className="case-study-note"><span>Важно</span><p>{detail.resultNote}</p><a href={item.href} target="_blank" rel="noreferrer">Открыть безопасное демо <ArrowUpRight size={15} weight="bold" aria-hidden="true" /></a></aside>}</section><section className="case-study-next grid-surface"><span>Следующий кейс</span><SiteLink href={nextCase.casePath} go={go}><strong>{nextCase.name}</strong><ArrowUpRight size={22} weight="bold" aria-hidden="true" /></SiteLink></section></main>;
+  return <main className="case-study"><section className="case-study-hero grid-surface"><div className="case-study-heading"><SiteLink className="case-back" href="/cases" go={go}>← Все кейсы</SiteLink><Eyebrow>{detail.eyebrow}</Eyebrow><h1>{item.name}</h1><p>{detail.lead}</p><div className="case-study-actions"><a href={item.href} target="_blank" rel="noreferrer" onClick={() => trackCase(item, "case_detail")}>Открыть проект <ArrowUpRight size={15} weight="bold" aria-hidden="true" /></a><button type="button" onClick={() => onLead({ service: "website", serviceLabel: "Сайт", source: "case_detail" })}>Обсудить похожий сайт</button></div></div><dl className="case-study-facts">{detail.facts.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></section><section className="case-study-preview section"><div className="case-study-browser"><div aria-hidden="true"><i /><i /><i /><span>{item.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span></div><CaseImage item={item} featured /></div></section><section className="section case-study-story"><div><Eyebrow>Контекст</Eyebrow><h2>Кто клиент</h2><p>{detail.client}</p></div><div><Eyebrow>Задача</Eyebrow><h2>Что нужно было решить</h2><p>{detail.challenge}</p></div><div><Eyebrow>Решение</Eyebrow><h2>Что я сделал</h2><p>{detail.solution}</p></div><aside><span>Моя роль</span><strong>Структура · дизайн · разработка · адаптив · запуск</strong><small>{detail.roleNote || "Проект вёл лично, специалистов подключал под отдельные задачи."}</small></aside></section><section className="section case-study-features"><Eyebrow>Состав проекта</Eyebrow><AccentTitle>Что реализовано</AccentTitle><div>{detail.features.map((feature, index) => <article key={feature}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature}</h3></article>)}</div></section>{detail.gallery && <CaseGallery gallery={detail.gallery} />}<CaseTextSection title="Как клиент доходит до заявки" entries={detail.journey} /><CaseTextSection title="Техническая часть" entries={detail.technology} />{detail.evidence && <CaseEvidence evidence={detail.evidence} projectName={item.name} />}<section className="section case-study-result"><div><Eyebrow>Результат</Eyebrow><AccentTitle>Рабочий инструмент</AccentTitle><p>{detail.result}</p><CTA onClick={() => onLead({ service: "website", serviceLabel: "Сайт", source: "case_result" })}>Рассчитать похожий проект</CTA></div>{detail.quote ? <blockquote><p>“{detail.quote}”</p><cite>{detail.quoteBy}</cite></blockquote> : <aside className="case-study-note"><span>Важно</span><p>{detail.resultNote}</p><a href={item.href} target="_blank" rel="noreferrer">{detail.resultLinkLabel || "Открыть безопасное демо"} <ArrowUpRight size={15} weight="bold" aria-hidden="true" /></a></aside>}</section><section className="case-study-next grid-surface"><span>Следующий кейс</span><SiteLink href={nextCase.casePath} go={go}><strong>{nextCase.name}</strong><ArrowUpRight size={22} weight="bold" aria-hidden="true" /></SiteLink></section></main>;
+}
+
+function CaseGallery({ gallery }) {
+  return <section className="section case-study-details">
+    <AccentTitle>Работы ателье</AccentTitle>
+    <div className="case-study-gallery">
+      {gallery.map(([image, caption, width, height]) => <figure key={image}>
+        <img src={image} alt={caption} width={width} height={height} loading="lazy" decoding="async" />
+        <figcaption>{caption}</figcaption>
+      </figure>)}
+    </div>
+  </section>;
+}
+
+function CaseTextSection({ title, entries }) {
+  if (!entries) return null;
+  return <section className="section case-study-details">
+    <AccentTitle>{title}</AccentTitle>
+    <dl className="case-study-details-grid">
+      {entries.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
+    </dl>
+  </section>;
 }
 
 const toysPainBenefits = [
@@ -922,11 +979,14 @@ export function App({ initialPath = "/" }) {
     robots.content = isNotFound ? "noindex,follow" : "index,follow";
     if (description) description.content = pageDescription;
     if (canonical) canonical.href = pageUrl;
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', pageDescription);
+    setMeta('meta[property="og:title"]', route?.socialTitle ?? title);
+    setMeta('meta[property="og:description"]', route?.socialDescription ?? pageDescription);
     setMeta('meta[property="og:url"]', pageUrl);
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', pageDescription);
+    setMeta('meta[name="twitter:title"]', route?.socialTitle ?? title);
+    setMeta('meta[name="twitter:description"]', route?.socialDescription ?? pageDescription);
+    setMeta('meta[property="og:image"]', route?.socialImage ?? SOCIAL_IMAGE);
+    setMeta('meta[property="og:image:alt"]', route?.socialImageAlt ?? "Digital Tools by Egor — сайты, CRM и автоматизация");
+    setMeta('meta[name="twitter:image"]', route?.socialImage ?? SOCIAL_IMAGE);
   }, [isNotFound, path]);
 
   useEffect(() => {
