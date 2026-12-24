@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const media=$('#movie'),player=$('video'),burger=$('#burger'),nav=$('#nav');
-const igLinks={"site":"https://t.me/Egordigital_video_bot?start=ig_site","site_first":"https://t.me/Egordigital_video_bot?start=ig_first","site_kitchen":"https://t.me/Egordigital_video_bot?start=ig_kitchen","site_full":"https://t.me/Egordigital_video_bot?start=ig_full"};
+const igLinks={"site":"https://t.me/Egordigital_video_bot?start=ig_site","site_twin":"https://t.me/Egordigital_video_bot?start=ig_twin","site_ideas":"https://t.me/Egordigital_video_bot?start=ig_ideas","site_full":"https://t.me/Egordigital_video_bot?start=ig_full"};
 if(new URLSearchParams(location.search).get('from')==='ig'){
  for(const link of document.querySelectorAll('[data-start]'))link.href=igLinks[link.dataset.start];
 }
