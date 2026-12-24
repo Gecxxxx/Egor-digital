@@ -41,8 +41,21 @@ article small{font-size:9px;letter-spacing:.7px}.episodes article{grid-template-
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 h1{line-height:1.075}
 #guide h2{line-height:1.13}
-.guide-order{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:25px 0 16px}.guide-order strong{white-space:nowrap;font:540 clamp(37px,3vw,48px)/1.18 Oswald,sans-serif;letter-spacing:-.04em}.guide-order .cta{margin:0;padding:17px 22px;white-space:nowrap}#guide p.order-help{font-size:14px;line-height:1.55;color:#b0b0bf;max-width:32em}
-@media(max-width:480px){.guide-order{gap:12px 15px}.guide-order strong{font-size:33px}.guide-order .cta{gap:8px;font-size:14px;padding:15px 17px}}
+.guide-order{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin:28px 0 14px;padding-top:24px;border-top:1px solid var(--line);max-width:32em}
+.course-price{display:grid;justify-items:start;gap:5px;white-space:nowrap}
+.course-price strong{display:flex;align-items:center;gap:9px;font:570 clamp(36px,3vw,46px)/1.12 Oswald,sans-serif;letter-spacing:-.025em}
+.course-price svg{width:.73em;height:.73em;fill:#ffd166;stroke:none;margin-top:.1em}
+.course-price span{font-size:13px;line-height:1.4;color:#bdbcca;letter-spacing:.01em}
+.guide-order .cta{margin:0;padding:17px 22px;justify-content:center;gap:10px;font-size:15px}
+.guide-order .cta svg:last-child{margin-left:4px}
+#guide p.order-help{font-size:14px;line-height:1.55;color:#b0b0bf;max-width:32em}
+@media(max-width:580px),(min-width:861px) and (max-width:1199px){
+ .guide-order{display:grid;grid-template-columns:minmax(0,1fr);gap:19px;margin-top:23px;padding-top:20px}
+ .course-price{display:flex;align-items:center;gap:15px}
+ .course-price span{font-size:14px}
+ .guide-order .cta{width:100%;padding:16px 12px}
+}
+@media(max-width:365px){.guide-order .cta{font-size:14px;gap:8px}}
 .copy p{max-width:26.5em;text-wrap:pretty}
 @media(max-width:900px){
  body:has(#preview:not([hidden])){padding-top:34px}
