@@ -41,6 +41,8 @@ article small{font-size:9px;letter-spacing:.7px}.episodes article{grid-template-
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 h1{line-height:1.075}
 #guide h2{line-height:1.13}
+.guide-order{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:25px 0 16px}.guide-order strong{white-space:nowrap;font:540 clamp(37px,3vw,48px)/1.18 Oswald,sans-serif;letter-spacing:-.04em}.guide-order .cta{margin:0;padding:17px 22px;white-space:nowrap}#guide p.order-help{font-size:14px;line-height:1.55;color:#b0b0bf;max-width:32em}
+@media(max-width:480px){.guide-order{gap:12px 15px}.guide-order strong{font-size:33px}.guide-order .cta{gap:8px;font-size:14px;padding:15px 17px}}
 .copy p{max-width:26.5em;text-wrap:pretty}
 @media(max-width:900px){
  body:has(#preview:not([hidden])){padding-top:34px}
