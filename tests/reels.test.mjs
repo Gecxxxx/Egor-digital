@@ -13,6 +13,12 @@ test("both static /reels entry points match the current template and asset versi
   assert.match(html, /rel="canonical" href="https:\/\/egordigital\.site\/reels\/"/);
 });
 
+test("header and footer use the main site's Egor Digital logo", () => {
+  const logo = "assets/images/egor-digital-e.webp";
+  assert.ok(existsSync(asset(logo)));
+  assert.equal(html.split(`src="/${logo}"`).length - 1, 2);
+});
+
 test("each guide has a direct Telegram link and the general buttons open the bot menu", () => {
   const bot = "https://t.me/Egordigital_video_bot?start=";
   const links = [...html.matchAll(/data-bot="([^"]+)" href="([^"]+)"/g)];

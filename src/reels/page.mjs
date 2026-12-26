@@ -10,7 +10,11 @@ const url = "https://egordigital.site/reels/";
 const bot = "https://t.me/Egordigital_video_bot";
 const title = "Сайт с ИИ и ИИ-двойник для Reels — два бесплатных гайда | Егор × Codex";
 const description = "Собери сайт с приёмом заявок в Telegram или создай своего ИИ-двойника для Reels. Два бесплатных PDF от Егора и Codex с примерами, промптами и шаблоном сайта.";
-const version = file => createHash("sha256").update(readFileSync(resolve(dir, file), "utf8").replaceAll("\r\n", "\n")).digest("hex").slice(0, 12);
+function version(file) {
+  const data = readFileSync(resolve(dir, file));
+  const content = /\.(css|js)$/.test(file) ? data.toString("utf8").replaceAll("\r\n", "\n") : data;
+  return createHash("sha256").update(content).digest("hex").slice(0, 12);
+}
 
 const icons = {
   plane: '<path fill="currentColor" stroke="none" d="M21.99 3.42c.51.35.41 1.13.33 1.72l-2.86 14.57c-.2 1.03-.8 1.29-1.63.79l-6.63-4.89c-.76-.58-.71-1.06-.2-1.54l7.09-6.42c.55-.53.1-.69-.42-.35L8.9 12.84c-.67.39-1.26.57-2.05.33l-4.46-1.4c-1.01-.39-.98-1.04.16-1.5 5.89-2.46 11.78-4.9 17.71-7.05.67-.21 1.31-.13 1.73.2Z"/>',
@@ -26,7 +30,7 @@ const icons = {
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.7" cy="6.4" r="1.2" fill="currentColor" stroke="none"/>',
 };
 const icon = name => `<svg class="icon ${name}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
-const brand = `<a class="brand" href="#top" aria-label="Егор и Codex, в начало"><i aria-hidden="true"></i>Егор <span>×</span> Codex</a>`;
+const brand = `<a class="brand" href="#top" aria-label="Digital Tools by Egor, в начало"><img src="/assets/images/egor-digital-e.webp" alt="" width="43" height="43" decoding="async"><span><b>Digital Tools by&nbsp;Egor</b><small>Сайты · CRM · Автоматизация</small></span></a>`;
 const guides = [
   {
     key: "site", name: "Как создать сайт с ИИ", focus: "сайт с ИИ",
@@ -82,7 +86,7 @@ export function render() {
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="${url}media/share.jpg">
+  <meta property="og:image" content="${url}media/share.jpg?v=${version("media/share.jpg")}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Егор и синий Codex читают книгу. Бесплатные гайды по созданию сайта и ИИ-двойника">

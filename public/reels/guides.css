@@ -73,16 +73,17 @@ h2 { font-size: clamp(34px, 3.5vw, 52px); letter-spacing: -.055em; line-height: 
 .bar { height: clamp(80px, 6.55vw, 100px); justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand {
   display: inline-flex;
-  flex-shrink: 0;
-  gap: .22em;
   align-items: center;
-  font-size: clamp(23px, 1.9vw, 28px);
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -.053em;
+  gap: 12px;
+  flex-shrink: 0;
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 1.2;
 }
-.brand i { width: .85em; height: .79em; margin: .08em .27em 0 .14em; border-inline: .325em solid var(--yellow); transform: skewX(-22deg); }
-.brand span { color: var(--yellow); font-size: .88em; font-weight: 750; }
+.brand img { width: 43px; height: 43px; object-fit: contain; }
+.brand span { display: grid; gap: 2px; }
+.brand b { font-weight: 750; }
+.brand small { color: var(--copy); font-size: .625em; text-transform: uppercase; letter-spacing: .04em; }
 nav { display: flex; align-items: center; gap: clamp(26px, 3.15vw, 50px); margin-right: 2.4%; }
 nav a, .foot > a:not(.brand, .action) { font-weight: 650; color: #d1daec; letter-spacing: -.025em; transition: color .18s; }
 nav a { padding-block: 12px; font-size: 16px; }
@@ -239,9 +240,7 @@ details[open] i::after { transform: rotate(0); }
 .answers p { padding: 0 5% 26px 0; font-size: clamp(16px, 1.2vw, 18px); }
 footer { border-top: 1px solid var(--line); }
 .foot { justify-content: space-between; padding: 40px 0 46px; font-size: 15px; }
-.foot .brand { font-size: 22px; }
-.foot a { display: inline-flex; align-items: center; gap: .35em; }
-.foot .brand { gap: .22em; }
+.foot a:not(.brand) { display: inline-flex; align-items: center; gap: .35em; }
 .foot a:not(.brand, .action) { color: var(--copy); font-weight: 550; }
 
 /* Native dialog handles focus restoration, tab containment and Escape. */
@@ -293,9 +292,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .authors, .faq { gap: 5%; }
   .friends { aspect-ratio: 1; }
 }
+@media (max-width: 975px) {
+  .brand { font-size: 14px; gap: 7px; }
+  .brand img { width: 36px; height: 36px; }
+}
 @media (min-width: 801px) and (max-width: 975px) {
   .bar, .foot { gap: 16px; }
-  .brand { font-size: 21px; }
   nav { gap: 18px; margin: 0; }
   nav a, .outline, .foot { font-size: 14px; }
   .intro-text p { font-size: 16px; }
@@ -311,7 +313,6 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 800px) {
   :root { --wrap: min(calc(100vw - 36px), 590px); }
   .bar { gap: 12px; height: 70px; }
-  .brand { font-size: 21px; }
   nav {
     display: none; position: absolute; top: 100%; inset-inline: 0;
     margin: 0; padding: 18px max(22px, (100% - var(--wrap)) / 2) 25px;
@@ -349,11 +350,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .foot { display: grid; grid-template-columns: auto auto; padding: 28px 0 38px; gap: 26px 8px; font-size: 14px; }
   .foot .action { grid-area: 1 / 2; font-size: 14px; padding-inline: 1em; }
   .foot a:nth-child(3) { justify-self: end; }
-  .foot .brand { font-size: 20px; }
 }
 @media (max-width: 540px) {
   .bar { height: 64px; gap: 8px; }
-  .brand { font-size: 19px; }
+  .brand small { display: none; }
   .bar .outline { padding: .7em .88em; min-height: 38px; font-size: 13px; gap: 6px; }
   .scene { margin-left: -33%; mask-image: linear-gradient(180deg, transparent, #000 6%, #000 87%, transparent); }
   .hero { padding-bottom: 20px; }
@@ -380,9 +380,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .prev { left: 4px; }
   .next { right: 4px; }
 }
+@media (max-width: 415px) {
+  .brand b { max-width: 6.25em; line-height: 1.08; }
+}
 @media (max-width: 370px) {
   :root { --wrap: calc(100vw - 28px); }
-  .brand { font-size: 16px; }
+  .brand { font-size: 13px; gap: 4px; }
   .bar .outline { font-size: 12px; padding-inline: .62em; }
   .bar { gap: 4px; }
   h1 { font-size: 10vw; }
@@ -391,7 +394,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .guide-actions { gap: 4px; font-size: 13px; }
   .guide-actions .link { font-size: 13px; gap: 6px; }
   .guide-actions .action { gap: 6px; }
-  .foot .brand { font-size: 17px; }
   .foot .action { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
