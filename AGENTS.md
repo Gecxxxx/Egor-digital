@@ -6,6 +6,11 @@ Before making substantial visual changes, use the Product Design plugin's `get-c
 
 When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
 
+## Standalone guide landing page
+
+- Keep `/reels/` dedicated to the two free guides on building a website with AI and creating an AI twin. Use the illustrated Egor and blue Codex characters from the guides, with unnumbered titles. Visitors collect either guide through the Telegram bot.
+- Keep `public/reels/index.html` and `public/reels.html` in sync by running `node src/reels/page.mjs` after changing the template, stylesheet or script.
+
 ## Approved Egor Digital direction
 
 - Preserve the selected dark editorial layout inspired by ZelvixAI: black/charcoal surface, subtle grain, strict vertical grid, condensed uppercase display type, square controls, and generous negative space.
